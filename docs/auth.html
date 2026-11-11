@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OAuth авторизация</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      padding: 30px;
+      margin: 0;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #eee;
+    }
+
+    .logout {
+      background: #333;
+      color: white;
+    }
+
+    .status {
+      font-size: 13px;
+      color: #666;
+      overflow-wrap: anywhere;
+    }
+
+    li {
+      padding: 5px 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  /* Кнопки авторизации */
+
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button.oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  margin: 0;
+
+  background: #fff;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button.oauth-btn:hover {
+  background: #f5f5f5;
+  border-color: #aaa;
+}
+
+button.oauth-btn img {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px;
+  max-height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+  </style>
+</head>
+
+<body>
+
+  <h1>Авторизация OAuth</h1>
+
+  <div class="container">
+
+    <!-- SUPABASE -->
+
+    <div class="card">
+      <h2>Supabase</h2>
+
+      <div id="sbLogin" class="auth-buttons">
+        <button class="oauth-btn" data-sb="github">
+          <img
+            class="oauth-icon"
+            src="https://cdn.simpleicons.org/github/181717"
+            alt="GitHub"
+          />
+          <span>Войти через GitHub</span>
+        </button>
+      
+        <button class="oauth-btn" data-sb="google">
+          <img
+            class="oauth-icon"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVPb6PkY-tn6VrlqbkY8bQOkDbZsi5yFaFCvVEtUi_sA&s=10"
+            alt="Google"
+          />
+          <span>Войти через Google</span>
+        </button>
+      
+        <button class="oauth-btn" data-sb="apple">
+          <img
+            class="oauth-icon"
+            src="https://cdn.simpleicons.org/apple/000000"
+            alt="Apple"
+          />
+          <span>Войти через Apple</span>
+        </button>
+      
+        <button class="oauth-btn" data-sb="custom:yandex">
+          <img
+            class="oauth-icon"
+            src="https://cdn-icons-png.flaticon.com/512/5969/5969001.png"
+            alt="Yandex"
+          />
+          <span>Войти через Яндекс</span>
+        </button>
+      </div>
+
+      <div id="sbProfile" hidden>
+        <h3>Добро пожаловать!</h3>
+        <p id="sbName"></p>
+
+        <h3>Пользователи из Supabase</h3>
+        <ul id="sbUsers"></ul>
+
+        <button class="logout" id="sbLogout">Выйти</button>
+      </div>
+      <p class="status" id="sbStatus"></p>
+    </div>
+
+    <!-- FIREBASE -->
+
+    <div class="card">
+      <h2>Firebase</h2>
+
+      <div id="fbLogin">
+        <button data-fb="github">Войти через GitHub</button>
+        <button data-fb="google">Войти через Google</button>
+        <button data-fb="apple">Войти через Apple</button>
+      </div>
+
+      <div id="fbProfile" hidden>
+        <h3>Добро пожаловать!</h3>
+        <p id="fbName"></p>
+
+        <h3>Пользователи из Firebase</h3>
+        <ul id="fbUsers"></ul>
+        <button id="fbLinkGithub">Привязать GitHub</button>
+        <button class="logout" id="fbLogout">Выйти</button>
+      </div>
+
+      <p class="status" id="fbStatus"></p>
+    </div>
+<!-- ВКОНТАКТЕ -->
+
+<div class="card">
+  <h2>ВКонтакте</h2>
+
+  <div id="vkLogin">
+    <div id="vkOneTap"></div>
+  </div>
+
+  <div id="vkProfile" hidden>
+    <h3>Добро пожаловать!</h3>
+
+    <p id="vkName"></p>
+
+    <h3>Пользователи из базы</h3>
+    <ul id="vkUsers"></ul>
+
+    <button class="logout" id="vkLogout">
+      Выйти
+    </button>
+  </div>
+
+  <p class="status" id="vkStatus"></p>
+</div>
+  </div>
+  <script src="https://unpkg.com/@vkid/sdk@2.6.10/dist-sdk/umd/index.js"></script>
+  <script type="module">
+
+    import { createClient }
+      from 'https://esm.sh/@supabase/supabase-js@2'
+
+    import { initializeApp }
+      from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js'
+
+      import {
+  getAuth,
+  GoogleAuthProvider,
+  GithubAuthProvider,
+  OAuthProvider,
+  signInWithPopup,
+  linkWithPopup,
+  onAuthStateChanged,
+  signOut
+} from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js'
+
+    import {
+      getDatabase,
+      ref,
+      onValue
+    } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js'
+
+
+    // SUPABASE
+
+    const supabase = createClient(
+      'https://ailndpxbmmwgebuvlsix.supabase.co',
+      'sb_publishable_rxbWjEOQASgfB5JmUVF07A_tor84chh'
+    )
+
+
+    // FIREBASE
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA51gEHT6IJV7bOSvF0oV6MIVNmBEBSCmE",
+      authDomain: "meow-c6c2c.firebaseapp.com",
+      databaseURL: "https://meow-c6c2c-default-rtdb.firebaseio.com",
+      projectId: "meow-c6c2c",
+      storageBucket: "meow-c6c2c.firebasestorage.app",
+      messagingSenderId: "394343535106",
+      appId: "1:394343535106:web:c80357656aecc13feccd1b",
+      measurementId: "G-EDBSL7EQ67"
+    }
+
+    const app = initializeApp(firebaseConfig)
+    const auth = getAuth(app)
+    document.getElementById('fbLinkGithub')
+  .addEventListener('click', async () => {
+    try {
+      const user = auth.currentUser
+
+      if (!user) {
+        alert('Сначала войди через Google')
+        return
+      }
+
+      await linkWithPopup(user, new GithubAuthProvider())
+
+      alert('GitHub успешно привязан!')
+    } catch (error) {
+      console.error(error)
+      alert(error.message)
+    }
+  })
+    const db = getDatabase(app)
+
+
+
+    function status(id, message) {
+      document.getElementById(id).textContent = message
+    }
+
+    function showUsers(id, names) {
+      const list = document.getElementById(id)
+      list.replaceChildren()
+
+      if (names.length === 0) {
+        const li = document.createElement('li')
+        li.textContent = 'Пользователей пока нет'
+        list.appendChild(li)
+        return
+      }
+
+      names.forEach(name => {
+        const li = document.createElement('li')
+        li.textContent = name
+        list.appendChild(li)
+      })
+    }
+// АВТОРИЗАЦИЯ ЧЕРЕЗ ВК
+
+const VKID = window.VKIDSDK
+
+let vkToken = null
+const vkWidget = new VKID.OneTap()
+
+VKID.Config.init({
+  app: 54891399,
+  redirectUrl: 'https://isssony.github.io/flutter-mobile-lab/auth.html',
+  responseMode: VKID.ConfigResponseMode.Callback,
+  source: VKID.ConfigSource.LOWCODE,
+  scope: ''
+})
+
+// Показываем профиль
+async function showVKProfile(data) {
+  const info = await VKID.Auth.userInfo(data.access_token)
+  const user = info.user
+
+  const name = [
+    user.first_name,
+    user.last_name
+  ].filter(Boolean).join(' ') || 'Пользователь ВК'
+
+  document.getElementById('vkLogin').hidden = true
+  document.getElementById('vkProfile').hidden = false
+  document.getElementById('vkName').textContent = name
+
+  // Загружаем тестовые логины из Supabase
+  const { data: users, error } = await supabase
+    .from('users')
+    .select('id')
+
+  if (error) {
+    document.getElementById('vkStatus').textContent =
+      'Ошибка загрузки списка: ' + error.message
+    return
+  }
+
+  const list = document.getElementById('vkUsers')
+  list.replaceChildren()
+
+  users.forEach(user => {
+    const li = document.createElement('li')
+    li.textContent = user.id
+    list.appendChild(li)
+  })
+
+  document.getElementById('vkStatus').textContent =
+    'Авторизация через VK ID успешна'
+}
+
+// Виджет входа
+vkWidget.render({
+  container: document.getElementById('vkOneTap'),
+  showAlternativeLogin: true
+})
+.on(VKID.WidgetEvents.ERROR, error => {
+  console.error('Ошибка VK ID:', error)
+  document.getElementById('vkStatus').textContent =
+    'Ошибка авторизации ВК'
+})
+.on(VKID.OneTapInternalEvents.LOGIN_SUCCESS, async payload => {
+  try {
+    const data = await VKID.Auth.exchangeCode(
+      payload.code,
+      payload.device_id
+    )
+
+    vkToken = data.access_token
+
+    await showVKProfile(data)
+  } catch (error) {
+    console.error('Ошибка входа ВК:', error)
+    document.getElementById('vkStatus').textContent =
+      'Не удалось завершить вход через ВК'
+  }
+})
+
+// Выход
+document.getElementById('vkLogout')
+  .addEventListener('click', async () => {
+    try {
+      if (vkToken) {
+        await VKID.Auth.logout(vkToken)
+      }
+
+      vkToken = null
+
+      document.getElementById('vkProfile').hidden = true
+      document.getElementById('vkLogin').hidden = false
+
+      vkWidget.show()
+
+      document.getElementById('vkStatus').textContent =
+        'Вы вышли из ВК'
+    } catch (error) {
+      console.error('Ошибка выхода ВК:', error)
+      document.getElementById('vkStatus').textContent =
+        'Ошибка выхода'
+    }
+  })
+
+    // 1. АВТОРИЗАЦИЯ SUPABASE
+    document.querySelectorAll('[data-sb]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const provider = button.dataset.sb
+
+    const redirectTo = window.location.origin +
+      window.location.pathname
+
+    console.log('Провайдер:', provider)
+    console.log('Адрес возврата:', redirectTo)
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo: redirectTo
+      }
+    })
+
+    if (error) {
+      console.error('Ошибка авторизации:', error)
+      status('sbStatus', error.message)
+    }
+  })
+})
+
+
+    // ПОЛУЧЕНИЕ СПИСКА ИЗ SUPABASE
+
+    async function loadSupabaseUsers() {
+      const { data, error } = await supabase
+        .from('users')
+        .select('id')
+
+      if (error) {
+        status('sbStatus', error.message)
+        return
+      }
+
+      showUsers('sbUsers', data.map(user => user.id))
+    }
+
+
+    // ОТСЛЕЖИВАНИЕ АВТОРИЗАЦИИ SUPABASE
+
+    let sbChannel = null
+
+    function showSupabaseProfile(user) {
+      document.getElementById('sbLogin').hidden = !!user
+      document.getElementById('sbProfile').hidden = !user
+
+      if (sbChannel) {
+        supabase.removeChannel(sbChannel)
+        sbChannel = null
+      }
+
+      if (!user) {
+        showUsers('sbUsers', [])
+        return
+      }
+      console.log('Провайдеры:', user.app_metadata.providers)
+      console.log('Основной провайдер:', user.app_metadata.provider)
+      
+      const name =
+        user.user_metadata.full_name ||
+        user.user_metadata.name ||
+        user.user_metadata.user_name ||
+        user.email ||
+        'Пользователь'
+
+      document.getElementById('sbName').textContent = name
+
+      loadSupabaseUsers()
+
+      sbChannel = supabase
+        .channel('auth-users')
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'users'
+          },
+          () => loadSupabaseUsers()
+        )
+        .subscribe()
+    }
+
+    supabase.auth.onAuthStateChange((event, session) => {
+      // Запросы к Supabase выполняем после завершения
+      // обработки изменения авторизации
+      setTimeout(() => {
+        showSupabaseProfile(session?.user ?? null)
+      }, 0)
+    })
+
+
+    // ВЫХОД ИЗ SUPABASE
+
+    document.getElementById('sbLogout')
+      .addEventListener('click', async () => {
+        const { error } = await supabase.auth.signOut()
+
+        if (error) {
+          status('sbStatus', error.message)
+        }
+      })
+
+
+    // 2. АВТОРИЗАЦИЯ FIREBASE
+
+    document.querySelectorAll('[data-fb]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const type = button.dataset.fb
+        let provider
+
+        if (type === 'google') {
+          provider = new GoogleAuthProvider()
+        }
+
+        if (type === 'github') {
+          provider = new GithubAuthProvider()
+        }
+
+        if (type === 'apple') {
+          provider = new OAuthProvider('apple.com')
+          provider.addScope('email')
+          provider.addScope('name')
+        }
+
+        if (!provider) return
+
+        try {
+          await signInWithPopup(auth, provider)
+          status('fbStatus', 'Авторизация успешна')
+        } catch (error) {
+          status('fbStatus', error.message)
+          console.error(error)
+        }
+      })
+    })
+
+
+    // ОТСЛЕЖИВАНИЕ АВТОРИЗАЦИИ FIREBASE
+
+    let stopFirebaseListener = null
+
+    onAuthStateChanged(auth, user => {
+      if (stopFirebaseListener) {
+        stopFirebaseListener()
+        stopFirebaseListener = null
+      }
+
+      document.getElementById('fbLogin').hidden = !!user
+      document.getElementById('fbProfile').hidden = !user
+
+      if (!user) {
+        showUsers('fbUsers', [])
+        return
+      }
+
+      document.getElementById('fbName').textContent =
+        user.displayName || user.email || 'Пользователь'
+
+      // FIREBASE REALTIME DATABASE
+      stopFirebaseListener = onValue(
+        ref(db, 'users'),
+
+        snapshot => {
+          const users = snapshot.val() || {}
+
+          const names = Object.values(users)
+            .map(item => item?.login)
+            .filter(name => typeof name === 'string')
+
+          showUsers('fbUsers', names)
+        },
+
+        error => {
+          status('fbStatus', error.message)
+        }
+      )
+    })
+
+
+    // ВЫХОД ИЗ FIREBASE
+
+    document.getElementById('fbLogout')
+      .addEventListener('click', async () => {
+        try {
+          await signOut(auth)
+          status('fbStatus', 'Вы вышли из аккаунта')
+        } catch (error) {
+          status('fbStatus', error.message)
+        }
+      })
+
+  </script>
+
+
+</body>
+</html>
