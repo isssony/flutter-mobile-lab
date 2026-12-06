@@ -1,0 +1,7 @@
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/branding/snow_leopard.png"
+  web:
+    generate: true
+    image_path: "assets/branding/snow_leopard.png"

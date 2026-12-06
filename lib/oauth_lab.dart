@@ -98,7 +98,7 @@ class _SupabaseScreenState extends State<SupabaseScreen> {
     super.initState();
 
     usersStream = client
-        .from('users')
+        .from('directory_users')
         .stream(primaryKey: ['id']);
 
     authSubscription = client.auth.onAuthStateChange.listen((event) {
@@ -272,7 +272,7 @@ class _FirebaseScreenState extends State<FirebaseScreen> {
     usersRef = FirebaseDatabase.instanceFor(
       app: Firebase.app(),
       databaseURL: 'https://meow-c6c2c-default-rtdb.firebaseio.com',
-    ).ref('users');
+    ).ref('public_users');
   }
 
   Future<void> githubLogin() async {
