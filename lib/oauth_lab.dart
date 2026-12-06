@@ -110,11 +110,11 @@ class _SupabaseScreenState extends State<SupabaseScreen> {
     setState(() => loading = true);
 
     try {
-      await client.auth.signInWithOAuth(
-        provider,
-        redirectTo: callbackUrl,
-        authScreenLaunchMode: sb.LaunchMode.externalApplication,
-      );
+    await client.auth.signInWithOAuth(
+      provider,
+      redirectTo: 'io.isssony.mobilelab://login-callback/',
+      authScreenLaunchMode: sb.LaunchMode.externalApplication,
+    );
     } catch (error) {
       showMessage(error.toString());
     } finally {
