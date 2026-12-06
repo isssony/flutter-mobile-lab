@@ -1,0 +1,113 @@
+* {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    padding: 30px;
+    margin: 0;
+  }
+
+  h1 {
+    text-align: center;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  button:hover {
+    background: #eee;
+  }
+
+  .logout {
+    background: #333;
+    color: white;
+  }
+
+  .status {
+    font-size: 13px;
+    color: #666;
+    overflow-wrap: anywhere;
+  }
+
+  li {
+    padding: 5px 0;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 650px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+/* Кнопки авторизации */
+
+.auth-buttons {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+button.oauth-btn {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+
+width: 100%;
+min-height: 48px;
+padding: 12px 16px;
+margin: 0;
+
+background: #fff;
+color: #222;
+border: 1px solid #ddd;
+border-radius: 10px;
+
+font-size: 15px;
+cursor: pointer;
+transition: 0.2s;
+}
+
+button.oauth-btn:hover {
+background: #f5f5f5;
+border-color: #aaa;
+}
+
+button.oauth-btn img {
+width: 20px !important;
+height: 20px !important;
+max-width: 20px;
+max-height: 20px;
+object-fit: contain;
+flex-shrink: 0;
+display: block;
+}

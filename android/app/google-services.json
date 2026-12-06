@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "394343535106",
+    "firebase_url": "https://meow-c6c2c-default-rtdb.firebaseio.com",
+    "project_id": "meow-c6c2c",
+    "storage_bucket": "meow-c6c2c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:394343535106:android:21cd2afe3c9f5fafeccd1b",
+        "android_client_info": {
+          "package_name": "com.example.mobile_lab"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "394343535106-vmg9p35qhrkjcr3pi5br68nj5gjcahd6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAndiZoqL6qglq6vahFU3Bmjs_MNn7NNV8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "394343535106-30g0h3s1ig5dmq8hlk2mgq90oqhjc7k2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "394343535106-2k6ijatc4m838n58htgsjd0qaieavgm4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mobileLab"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
