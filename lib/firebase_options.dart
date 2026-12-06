@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -51,7 +48,16 @@ class DefaultFirebaseOptions {
         );
     }
   }
-
+static const FirebaseOptions web = FirebaseOptions(
+  apiKey: 'AIzaSyA51gEHT6IJV7bOSvF0oV6MIVNmBEBSCmE',
+  appId: '1:394343535106:web:c80357656aecc13feccd1b',
+  messagingSenderId: '394343535106',
+  projectId: 'meow-c6c2c',
+  authDomain: 'meow-c6c2c.firebaseapp.com',
+  databaseURL: 'https://meow-c6c2c-default-rtdb.firebaseio.com',
+  storageBucket: 'meow-c6c2c.firebasestorage.app',
+  measurementId: 'G-EDBSL7EQ67',
+);
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAndiZoqL6qglq6vahFU3Bmjs_MNn7NNV8',
     appId: '1:394343535106:android:21cd2afe3c9f5fafeccd1b',
@@ -60,4 +66,5 @@ class DefaultFirebaseOptions {
     databaseURL: 'https://meow-c6c2c-default-rtdb.firebaseio.com',
     storageBucket: 'meow-c6c2c.firebasestorage.app',
   );
+
 }
