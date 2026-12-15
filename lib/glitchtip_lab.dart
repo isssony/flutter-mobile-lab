@@ -6,7 +6,9 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 const String glitchTipDsn = String.fromEnvironment('SENTRY_DSN');
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  // SentryFlutter initializes the Flutter binding itself, in the same Zone as runApp.
+  // Calling WidgetsFlutterBinding.ensureInitialized() before SentryFlutter.init
+  // can cause an AssertionError: Zone mismatch on Flutter Web.
 
   // Keep the demo usable even before a GlitchTip project is created.
   if (glitchTipDsn.isEmpty) {
@@ -57,7 +59,7 @@ class GlitchTipHome extends StatelessWidget {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Тестовое событие передано SDK. Проверь GlitchTip → Issues.'),
+          content: Text('Тестовое событие передано'),
         ),
       );
     }
