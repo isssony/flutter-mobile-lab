@@ -89,8 +89,8 @@ class GlitchTipHome extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   isConfigured
-                      ? 'Нажми кнопку, затем проверь событие в GlitchTip → Issues.'
-                      : 'Создай проект в GlitchTip и передай его DSN через --dart-define=SENTRY_DSN=...',
+                      ? ''
+                      : '',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
